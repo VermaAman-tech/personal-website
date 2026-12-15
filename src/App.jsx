@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { FiMail, FiGithub, FiLinkedin, FiFileText, FiAward, FiArrowUpRight } from 'react-icons/fi';
-import { profile, stats, news, publications, experience, research, teaching, education } from './data';
+import { profile, stats, publications, experience, research, teaching, education } from './data';
 
 const base = import.meta.env.BASE_URL;
 
@@ -46,7 +46,6 @@ export default function App() {
       <nav className="nav">
         <a href="#top" className="brand">AV</a>
         <div className="nav-links">
-          <a href="#news">News</a>
           <a href="#publications">Publications</a>
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
@@ -91,17 +90,6 @@ export default function App() {
             </div>
           ))}
         </div>
-
-        <Section id="news" kicker="Latest" title="News">
-          <ul className="news">
-            {news.map((n) => (
-              <li key={n.text} className={n.highlight ? 'hl' : ''}>
-                <span className="news-date">{n.date}</span>
-                <span className="news-text">{n.text}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
 
         <Section id="publications" kicker="Papers" title="Publications">
           <div className="pubs">
@@ -202,11 +190,6 @@ export default function App() {
           </Section>
         </div>
 
-        <motion.section className="contact" initial="hidden" whileInView="show" viewport={{ once: true }} variants={fade}>
-          <h2>Let's talk</h2>
-          <p>I'm looking for research engineer and research scientist roles. Happy to chat about VLMs, RL post-training, agents or Earth observation.</p>
-          <a className="btn primary big" href={`mailto:${profile.email}`}><FiMail /> {profile.email}</a>
-        </motion.section>
       </main>
 
       <footer className="footer">

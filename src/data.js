@@ -25,6 +25,19 @@ export const stats = [
   { value: '3', label: 'research and industry internships' },
 ];
 
+export const about = [
+  "I'm a final-year Dual Degree (B.Tech + M.Tech) student in Electrical Engineering at IIT Bombay, with a minor in Computer Science. Since May 2026 I have been a Summer Research Fellow at INSAIT in Sofia, working with Prof. Luc Van Gool and Prof. Danda Pani Paudel.",
+  "My research is on models that act and on measuring whether they work: vision–language models post-trained with reinforcement learning, multi-agent systems that use tools, and benchmarks for Earth observation and video understanding. Before research, I built developer tooling at Texas Instruments and retrieval systems at PhnyX Lab.",
+];
+
+export const honors = [
+  { date: '2026', title: 'Honourable Mention, Lloyds Banking Group Award for Sustainability Research', where: 'BMVC 2026, for GeoDisaster' },
+  { date: '2026', title: 'Summer Research Fellowship', where: 'INSAIT, Sofia' },
+  { date: '2025', title: 'Letter of Recommendation for the pull-request reviewer bot', where: 'Texas Instruments' },
+  { date: '2022', title: '99.78 percentile, JEE Main', where: 'national engineering entrance examination' },
+  { date: '2022', title: '98.3 percentile, JEE Advanced', where: 'IIT entrance examination' },
+];
+
 export const news = [
   {
     date: 'Dec 2026',
@@ -55,6 +68,12 @@ export const publications = [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2612.03873' },
       { label: 'Code', href: 'https://github.com/insait-institute/GeoSeek-interface' },
     ],
+    bibtex: `@article{markov2026geoseek,
+  title   = {GeoSeek: Are We Ready for Planetary-Scale Earth Observation?},
+  author  = {Markov, M. and Ailuro, S. M. and Verma, A. and Van Gool, L. and Paudel, D. P.},
+  journal = {arXiv preprint arXiv:2612.03873},
+  year    = {2026}
+}`,
   },
   {
     title: 'Seeing but Not Speaking: Most Token-Mass Interference in Budget-Bounded Video QA Is a Decoding Artifact',
@@ -76,6 +95,12 @@ export const publications = [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2606.17246' },
       { label: 'Code', href: 'https://github.com/VIMAGE-IITB/GeoDisaster' },
     ],
+    bibtex: `@inproceedings{hasan2026geodisaster,
+  title     = {GeoDisaster: Benchmarking Orchestrated Agents for Operational Disaster Geo-Intelligence},
+  author    = {Hasan, M. and Verma, A. and Roy, S. and Gunduboina, H. and Jain, D. and Khan, M. H. and Chaudhuri, S. and Banerjee, B.},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2026}
+}`,
   },
   {
     title: 'Multimodal Real-Time Anomaly Detection and Industrial Applications',
@@ -87,6 +112,12 @@ export const publications = [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2511.18698' },
       { label: 'Code', href: 'https://github.com/VermaAman-tech/EE-782_Room_and_Industrial-Anomaly-Detection' },
     ],
+    bibtex: `@article{verma2025multimodal,
+  title   = {Multimodal Real-Time Anomaly Detection and Industrial Applications},
+  author  = {Verma, A. and Samdani, K. and Shafi, M. S.},
+  journal = {arXiv preprint arXiv:2511.18698},
+  year    = {2025}
+}`,
   },
 ];
 

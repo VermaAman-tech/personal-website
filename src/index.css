@@ -149,7 +149,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 .me { color: var(--text); text-decoration: underline; text-decoration-color: var(--a1); text-underline-offset: 3px; }
 .award { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 6px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 600;
   color: var(--gold); background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.3); }
-.links { display: flex; gap: 16px; margin-top: 14px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 14px; }
 .links a, .proj-link { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 0.9rem; color: var(--a2); }
 .links a:hover, .proj-link:hover { color: white; }
 
@@ -211,3 +211,26 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
 @media (prefers-reduced-motion: reduce) {
   .orb, .photo-ring, .photo-ring img { animation: none; }
 }
+
+/* about */
+.about { max-width: 820px; }
+.about p { color: var(--muted, #b8b8c8); font-size: 1.06rem; line-height: 1.75; margin: 0 0 14px; }
+
+/* honors */
+.honors { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.honors li { display: grid; grid-template-columns: 70px 1fr; gap: 18px; align-items: baseline;
+  padding: 14px 18px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); }
+.honors .honor-date { font-weight: 600; color: #67d4f5; }
+.honors strong { display: block; font-weight: 600; }
+.honors li div span { color: var(--muted, #b8b8c8); font-size: 0.92rem; }
+
+/* bibtex */
+.bib-btn { background: none; border: 1px solid rgba(255,255,255,0.18); color: inherit; border-radius: 999px;
+  padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.bib-btn:hover { border-color: rgba(255,255,255,0.4); }
+.bib { position: relative; width: 100%; margin-top: 10px; }
+.bib pre { margin: 0; padding: 14px 16px; border-radius: 12px; background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.08); font-size: 0.78rem; line-height: 1.5; overflow-x: auto; white-space: pre; }
+.bib-copy { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+  color: inherit; border-radius: 8px; padding: 3px 10px; font-size: 0.75rem; cursor: pointer; }
+@media (max-width: 640px) { .honors li { grid-template-columns: 1fr; gap: 4px; } }

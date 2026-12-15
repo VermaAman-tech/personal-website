@@ -1,6 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FiMail, FiGithub, FiLinkedin, FiFileText, FiAward, FiArrowUpRight } from 'react-icons/fi';
-import { profile, stats, publications, experience, research, teaching, education } from './data';
+import { profile, stats, about, honors, publications, experience, research, teaching, education } from './data';
 
 const base = import.meta.env.BASE_URL;
 
@@ -34,6 +35,27 @@ function Authors({ list }) {
   );
 }
 
+function Bibtex({ text }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+  return (
+    <>
+      <button type="button" className="bib-btn" onClick={() => setOpen(!open)}>BibTeX</button>
+      {open && (
+        <div className="bib">
+          <button type="button" className="bib-copy" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+          <pre>{text}</pre>
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function App() {
   return (
     <>
@@ -46,9 +68,11 @@ export default function App() {
       <nav className="nav">
         <a href="#top" className="brand">AV</a>
         <div className="nav-links">
+          <a href="#about">About</a>
           <a href="#publications">Publications</a>
           <a href="#experience">Experience</a>
           <a href="#research">Research</a>
+          <a href="#honors">Honors</a>
           <a href={base + profile.cv} target="_blank" rel="noreferrer" className="nav-cta">CV</a>
         </div>
       </nav>
@@ -91,6 +115,12 @@ export default function App() {
           ))}
         </div>
 
+        <Section id="about" kicker="Bio" title="About">
+          <div className="about">
+            {about.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          </div>
+        </Section>
+
         <Section id="publications" kicker="Papers" title="Publications">
           <div className="pubs">
             {publications.map((p) => (
@@ -105,11 +135,12 @@ export default function App() {
                   <p className="award"><FiAward /> {p.award}</p>
                 )}
                 <p className="summary">{p.summary}</p>
-                {p.links.length > 0 && (
+                {(p.links.length > 0 || p.bibtex) && (
                   <div className="links">
                     {p.links.map((l) => (
                       <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} <FiArrowUpRight /></a>
                     ))}
+                    {p.bibtex && <Bibtex text={p.bibtex} />}
                   </div>
                 )}
               </article>
@@ -157,6 +188,20 @@ export default function App() {
               </article>
             ))}
           </div>
+        </Section>
+
+        <Section id="honors" kicker="Recognition" title="Honors and Awards">
+          <ul className="honors">
+            {honors.map((h) => (
+              <li key={h.title}>
+                <span className="honor-date">{h.date}</span>
+                <div>
+                  <strong>{h.title}</strong>
+                  <span>{h.where}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <div className="two-col">

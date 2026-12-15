@@ -80,10 +80,6 @@ export default function App() {
             <div className="photo-ring">
               <img src={base + 'profile.jpg'} alt="Aman Verma" />
             </div>
-            <div className="award-badge">
-              <FiAward />
-              <span>BMVC 2026 award</span>
-            </div>
           </motion.div>
         </header>
 
